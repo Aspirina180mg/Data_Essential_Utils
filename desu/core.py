@@ -1,8 +1,8 @@
 # Module-level docstring
 """
-desu (Data ESsential Utils) v0.1.5
+desu (Data ESsential Utils) v0.1.6
 
-Essetial tools for data science and data analysis projects.
+Essential tools for data science and data analysis projects.
 Installation of packages, importing with aliases, data extraction,
 DataFrame analysis and cleaning methods.
 
@@ -56,6 +56,12 @@ Functions:
         optionally rounding to a specified number of decimal places. Also creates a
         binary flag column indicating if the original column had missing values.
 
+    fill_with_median(df, column_name, decimals=None, groupby_columns=None):
+        Fills missing values in a specified column with the median value of that column,
+        optionally rounding to a specified number of decimal places. If groupby_columns
+        is provided, fills missing values using group-wise medians. Also creates a
+        binary flag column indicating if the original column had missing values.
+
 
     univariate(df, column):
         Performs univariate analysis on a DataFrame column, including descriptive
@@ -88,6 +94,7 @@ __all__ = [
 
 # Imports
 import os
+import sys
 import time
 import subprocess
 import importlib
@@ -117,7 +124,7 @@ class _TimeUtils:
         If the timer has not been started, it prints an error message.
         """
         if cls._start is None:
-            print("Error: Timer has not been started. Call desu.time.start() first.")
+            print("Error: Timer has not been started. Call desu.timer.start() first.")
             return
         end = time.time()
         elapsed = end - cls._start
@@ -130,7 +137,7 @@ class _TimeUtils:
         If the timer has not been started, it prints an error message.
         """
         if cls._start is None:
-            print("Error: Timer has not been started. Call desu.time.start() first.")
+            print("Error: Timer has not been started. Call desu.timer.start() first.")
             return
         cls._start = time.time()
         print("Timer marked. Ready for next measurement.")
@@ -153,12 +160,12 @@ def install_packages(packages):
     installed, already_installed, failed, errors = [], [], [], []
 
     # Sort the package list to ensure consistent installation order
-    packages.sort()
+    sorted(packages)
 
     for package in packages:
         try:
             result = subprocess.run(
-                ["pip", "install", package],
+                [sys.executable, "-m", "pip", "install", package],
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 text=True,
@@ -251,7 +258,7 @@ def import_packages(packages):
         try:
             if package in aliases:
                 if package == "scikit-learn":
-                    globals()[aliases["sklearn"]] = importlib.import_module("sklearn")
+                    globals()[aliases[package]] = importlib.import_module("sklearn")
                 else:
                     globals()[aliases[package]] = importlib.import_module(package)
                 print(f"{package} imported as {aliases[package]}")
@@ -648,8 +655,11 @@ def univariate(df, column):
         plt.tight_layout()
         plt.show()
 
-    elif pd.api.types.is_categorical_dtype(df[column]) or df[column].dtype == "object":
-        print("Type: Categorical")
+    elif (
+        isinstance(df[column].dtype, pd.CategoricalDtype)
+        or pd.api.types.is_string_dtype(df[column])
+        or df[column].dtype == "object"
+        ):
 
         # Frequencies
         freq = df[column].value_counts()
