@@ -6,7 +6,6 @@ readme = "README.md"
 authors = [
     {name = "Misael García", email = "misagtor@gmail.com"},
 ]
-readme = "README.md"
 
 requires-python = ">=3.8"
 license = "MIT"
