@@ -6,7 +6,8 @@ readme = "README.md"
 authors = [
     {name = "Misael García", email = "misagtor@gmail.com"},
 ]
-readme = "Readme.md"
+readme = "README.md"
+
 requires-python = ">=3.8"
 license = "MIT"
 keywords = ["data", "utilities", "data-science", "data-engineering", "data-analysis"]
