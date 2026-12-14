@@ -1,6 +1,6 @@
 # Module-level docstring
 """
-desu (Data ESsential Utils) v0.1.6
+desu (Data ESsential Utils) v0.1.7
 
 Essential tools for data science and data analysis projects.
 Installation of packages, importing with aliases, data extraction,

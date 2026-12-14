@@ -6,7 +6,7 @@ from .core import *
 try:
     __version__ = version("desu")
 except PackageNotFoundError:
-    __version__ = "0.1.6-dev"
+    __version__ = "0.1.7-dev"
 
 __all__ = [
     "timer",
